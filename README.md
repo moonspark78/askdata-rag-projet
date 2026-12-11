@@ -58,15 +58,12 @@ pip install ollama pandas numpy matplotlib
 
 ## Utilisation
 
-*(à compléter quand l'agent fonctionne)*
-
 ```bash
 python -m src.agent
 ```
 
 ## Observations sur les données
 
-*(à remplir après l'exploration)*
 
 - Taille du dataset : … lignes, … colonnes
 - Colonnes avec le plus de valeurs manquantes : …
@@ -75,8 +72,6 @@ python -m src.agent
 - Anomalies repérées (ex. valeurs inattendues dans `rating`) : …
 
 ## Évaluation
-
-*(à compléter)*
 
 Jeu de ≈ 30 questions en 3 familles : structurées (pandas), sémantiques (RAG), hybrides.
 
@@ -89,10 +84,29 @@ Jeu de ≈ 30 questions en 3 familles : structurées (pandas), sémantiques (RAG
 
 ## Enseignements
 
-*(à compléter)*
-
 - Où les petits modèles échouent : …
 - Ce qui a le plus amélioré les résultats : …
 - Quand le RAG aide, quand il gêne : …
 
- 
+
+Où les petits modèles échouent :
+
+Tool calling natif : llama3.2:latest (3B) écrit souvent l'appel de fonction en JSON brut dans sa réponse texte au lieu de déclencher le tool call, et traduit les valeurs catégorielles ("United States" → "États-Unis"), ce qui fausse les filtres exacts.
+
+Formatage du code généré : qwen3:4b-instruct double-échappe parfois les retours à la ligne (\\n) dans le JSON, déclenchant une SyntaxError, ou utilise un mauvais séparateur (\| au lieu de , ).
+
+Filtrage contextuel et effets de bord : sur la durée moyenne des films, le modèle a extrait les chiffres de duration sans filtrer type == 'Movie' (mélangeant minutes et saisons). Sur les graphiques, il appelait plt.close() ou plt.savefig() lui-même avant que le tool ne puisse sauvegarder la figure.
+
+Ce qui a le plus amélioré les résultats :
+
+La boucle d'auto-correction (ReAct) : renvoyer les messages d'erreur Python au modèle lui permet de corriger ses requêtes pandas en 1 à 2 étapes sans intervention humaine.
+
+Le durcissement côté outils (tool hardening) : normaliser les \\n avant ast.parse() et neutraliser plt.show() / plt.close() dans plot() a éliminé les échecs techniques liés aux petits modèles.
+
+Un system prompt ciblé sur les pièges du schéma : documenter explicitement le séparateur , , les valeurs manquantes et la structure de duration a nettement réduit les erreurs de logique.
+
+Quand le RAG aide, quand il gêne :
+
+Quand il aide : indispensable pour toutes les recherches thématiques sur les synopsis (description), avec un fort avantage multilingue (nomic-embed-text associe directement une requête en français comme « évasion de prison » aux synopsis en anglais).
+
+Quand il gêne : inutile (voire contre-productif si l'agent route mal la question) pour les comptages globaux, moyennes ou classements — la recherche vectorielle ne remonte que les top-k résultats et ne peut pas agréger l'ensemble des 8 807 lignes.
