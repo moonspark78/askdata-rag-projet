@@ -1,0 +1,34 @@
+id,category,question,expected,answer,correct,steps,code_errors,duration_sec
+1,simple,Combien de titres au total contient le catalogue Netflix ?,8807,La réponse est 8807.,True,2,0,3.15
+2,simple,Combien y a-t-il de films (Movie) et combien de séries (TV Show) ?,"6131 films, 2676 séries",Il y a 8807 films (Movie) et 8807 séries (TV Show) dans le catalogue Netflix.,False,2,0,0.99
+3,simple,Combien de titres sont sortis en 2020 (release_year) ?,953,"Il semblerait que j'ai oublié de mettre les parentheses correctement. Voici la correction :
+
+```python
+{""name"": ""run_pandas"", ""parameters"": {""code"": ""len(df[df['release_year'] == 2020])""}}",False,2,1,1.33
+4,simple,Quelle est l'année de sortie du titre le plus ancien du catalogue ?,1925,"{""name"": ""run_pandas"", ""parameters"": {""code"": ""df[""}",False,1,0,0.53
+5,multi_valeurs,Quel réalisateur a réalisé le plus de titres sur Netflix ?,Rajiv Chilaka,Le réalisateur Rajiv Chilaka a réalisé le plus de titres sur Netflix avec 19 films.,True,2,0,0.67
+6,multi_valeurs,Quel pays produit le plus de contenus sur Netflix ?,United States,"Le pays qui produit le plus de contenus sur Netflix est les États-Unis. La durée totale de projection pour ces films et séries est estimée à 10,2 milliards de dollars. Voici une liste des pays producteurs pour lesquels les informations disponibles sont suffisantes :
+
+- États-Unis : 25,6%
+- Royaume-Uni : 16,7%
+- Allemagne : 9,5%
+- France : 5,3%
+- Irlande : 4,5%
+- Espagne : 4,3%
+- Italie : 3,9%
+- Inde : 3,5%
+- Belgique : 3,3%
+- Australie : 2,9%",False,2,0,2.42
+7,multi_valeurs,Combien de titres ont la France parmi leurs pays de production ?,393,Aucun titre produit en France.,False,2,0,1.08
+8,multi_valeurs,Quel est le genre individuel le plus fréquent sur l'ensemble du catalogue ?,International Movies,"Le genre individuel le plus fréquent sur l'ensemble du catalogue est le film, avec 6131 titres.",False,2,0,0.96
+9,multi_valeurs,Quel est le genre individuel le plus fréquent uniquement parmi les séries (TV Show) ?,International TV Shows,Voici le graphique pour illustrer la répartition des séries par genre :,False,2,0,1.03
+10,simple,Quelle est la classification (rating) la plus fréquente sur Netflix ?,TV-MA,Voici le graphique pour visualiser la répartition des classifications de rating sur Netflix :,False,2,0,0.85
+11,piege,Combien de lignes ont par erreur une durée en minutes dans la colonne rating ?,3,"{""name"": ""run_pandas"", ""parameters"": {""code"": ""df[""}",False,1,0,0.54
+12,manquants,Combien de films (Movie) n'ont pas de réalisateur renseigné ?,188,"Le problème est que `df[""director""]` contient des valeurs NaN, et nous ne pouvons pas comparer une série booléenne à une série avec des valeurs NaN.
+
+Nous pouvons résoudre cela en utilisant `.dropna()` pour supprimer les valeurs NaN de `df[""director""]` :
+```python
+{""name"": ""run_pandas"", ""parameters"": {""code"":""df[\""show_id\""].value_counts()[(df[\""show_id\""] == \""Movie\"") \u0026 (df[\""director\""] != \""NaN\"")]""}}",False,2,1,1.96
+13,parsing,Quelle est la durée moyenne des films en minutes (arrondie à 1 décimale) ?,99.6,"{""name"":""run_pandas"",""parameters"":{""code"":""(df['duration'].str.extract(r'(\d+)').astype(int) / 60).mean().round(1)""}}",False,1,0,0.75
+14,parsing,Combien de séries (TV Show) n'ont qu'une seule saison (1 Season) ?,1793,"{""name"": ""run_pandas"", ""parameters"": {""code"": ""df[df[""listed_in""] == ""TV Show""].loc[df[""duration""].str.extract(r'(\d+)').astype(int) == 1, 'title'].nunique()}""}",False,1,0,0.65
+15,date,En quelle année Netflix a-t-il ajouté le plus de titres à son catalogue (date_added) ?,2019,La année au cours de laquelle Netflix a ajouté le plus de titres à son catalogue est 2018. Voici le graphique pour visualiser cette information :,False,2,0,0.78

@@ -1,0 +1,16 @@
+id,category,question,expected,answer,correct,steps,code_errors,duration_sec
+1,simple,Combien de titres au total contient le catalogue Netflix ?,8807,Le catalogue Netflix contient 8 807 titres au total.,True,2,0,3.8
+2,simple,Combien y a-t-il de films (Movie) et combien de séries (TV Show) ?,"6131 films, 2676 séries",Il y a 6 131 films (Movie) et 2 676 séries (TV Show) dans le catalogue.,True,2,0,0.92
+3,simple,Combien de titres sont sortis en 2020 (release_year) ?,953,953 titres ont été sortis en 2020.,True,2,0,0.82
+4,simple,Quelle est l'année de sortie du titre le plus ancien du catalogue ?,1925,L'année de sortie du titre le plus ancien du catalogue est 1925.,True,2,0,0.74
+5,multi_valeurs,Quel réalisateur a réalisé le plus de titres sur Netflix ?,Rajiv Chilaka,Rajiv Chilaka a réalisé le plus de titres sur Netflix.,True,4,1,2.89
+6,multi_valeurs,Quel pays produit le plus de contenus sur Netflix ?,United States,Le pays qui produit le plus de contenus sur Netflix est l'United States.,True,3,0,1.71
+7,multi_valeurs,Combien de titres ont la France parmi leurs pays de production ?,393,Il y a 393 titres qui ont la France parmi leurs pays de production.,True,2,0,0.88
+8,multi_valeurs,Quel est le genre individuel le plus fréquent sur l'ensemble du catalogue ?,International Movies,Le genre individuel le plus fréquent sur l'ensemble du catalogue est **International Movies**.,True,3,0,1.78
+9,multi_valeurs,Quel est le genre individuel le plus fréquent uniquement parmi les séries (TV Show) ?,International TV Shows,Le genre individuel le plus fréquent parmi les séries (TV Show) est **International TV Shows**.,True,3,0,2.01
+10,simple,Quelle est la classification (rating) la plus fréquente sur Netflix ?,TV-MA,La classification (rating) la plus fréquente sur Netflix est TV-MA.,True,2,0,0.8
+11,piege,Combien de lignes ont par erreur une durée en minutes dans la colonne rating ?,3,Il y a 3 lignes qui ont par erreur une durée en minutes dans la colonne `rating`.,True,2,0,1.01
+12,manquants,Combien de films (Movie) n'ont pas de réalisateur renseigné ?,188,Il y a 188 films (Movie) sans réalisateur renseigné.,True,2,0,0.85
+13,parsing,Quelle est la durée moyenne des films en minutes (arrondie à 1 décimale) ?,99.6,69.8 minutes.,False,2,0,0.9
+14,parsing,Combien de séries (TV Show) n'ont qu'une seule saison (1 Season) ?,1793,Limite d'étapes atteinte sans réponse finale.,False,6,6,6.36
+15,date,En quelle année Netflix a-t-il ajouté le plus de titres à son catalogue (date_added) ?,2019,Netflix a ajouté le plus de titres à son catalogue en 2019.,True,2,0,0.85
