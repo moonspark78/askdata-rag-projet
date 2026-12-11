@@ -44,7 +44,7 @@ askdata-rag-projet/
 
 ```bash
 # 1. Ollama + modèles
-ollama pull qwen3:8b
+ollama pull qwen3:4b
 ollama pull nomic-embed-text
 
 # 2. Environnement Python
@@ -95,6 +95,4 @@ Jeu de ≈ 30 questions en 3 familles : structurées (pandas), sémantiques (RAG
 - Ce qui a le plus amélioré les résultats : …
 - Quand le RAG aide, quand il gêne : …
 
-## Pistes d'amélioration
-
-- …
+ 
